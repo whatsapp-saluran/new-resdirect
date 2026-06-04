@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mengalihkan Halaman...</title>
+    <style>
+        /* Mengatur halaman di tengah (center) */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        /* Animasi Loading Muter-muter (Spinner) */
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #e0e0e0;
+            border-top: 5px solid #3498db; /* Warna utama sirip yang muter */
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        /* Rule Perputaran Spinner */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        h2 {
+            margin-bottom: 8px;
+            font-size: 24px;
+        }
+
+        p {
+            color: #777;
+            font-size: 16px;
+        }
+
+        /* Gaya angka hitung mundur */
+        #countdown {
+            font-weight: bold;
+            color: #3498db;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="spinner"></div>
+        <h2>Mohon Tunggu</h2>
+        <p>Anda akan dialihkan dalam <span id="countdown">5</span> detik...</p>
+    </div>
+
+    <script>
+        // Target URL tujuan redirect
+        const targetUrl = "https://www.1024tera.com/wap/share/filelist?surl=HYCYiFjoSwCwTqEqUTqoWw"; 
+        
+        // Waktu hitung mundur (dalam detik)
+        let timeLeft = 5; 
+
+        const countdownElement = document.getElementById("countdown");
+
+        // Fungsi hitung mundur yang berjalan setiap 1 detik
+        const downloadTimer = setInterval(() => {
+            timeLeft--;
+            countdownElement.textContent = timeLeft;
+            
+            if (timeLeft <= 0) {
+                clearInterval(downloadTimer);
+                window.location.href = targetUrl; // Eksekusi redirect
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
